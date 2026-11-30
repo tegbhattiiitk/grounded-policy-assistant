@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Grounded Policy Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --panel-border: #2a2e38; --text: #e6e8ec;
+    --muted: #9aa1ad; --accent: #5b8cff; --good: #3ecf8e; --warn: #e8b339; --bad: #f05d5d;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 24px 32px 64px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  .subtitle { color: var(--muted); margin: 0 0 24px; font-size: 0.9rem; }
+  section { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
+  section h2 { font-size: 0.95rem; margin: 0 0 12px; }
+  .policy-grid { display: flex; gap: 20px; flex-wrap: wrap; }
+  .policy-card .name { font-weight: 600; }
+  .policy-card .meta { color: var(--muted); font-size: 0.82rem; }
+  .config-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  select, input[type=text] { background: #0f1115; color: var(--text); border: 1px solid var(--panel-border); border-radius: 6px; padding: 7px 10px; font-size: 0.88rem; }
+  input[type=text] { flex: 1; min-width: 260px; }
+  label { font-size: 0.83rem; color: var(--muted); margin-right: 4px; }
+  button { background: var(--accent); color: white; border: none; border-radius: 6px; padding: 8px 16px; font-size: 0.87rem; cursor: pointer; font-weight: 600; }
+  button.secondary { background: #2a2e38; }
+  .mode-toggle label { display: inline-flex; align-items: center; gap: 4px; color: var(--text); }
+  .verdict-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 700; margin-right: 8px; }
+  .verdict-answerable { background: rgba(62,207,142,0.15); color: var(--good); }
+  .verdict-absent { background: rgba(154,161,173,0.15); color: var(--muted); }
+  .verdict-conflicting { background: rgba(240,93,93,0.15); color: var(--bad); }
+  .answer-box { margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: #0f1115; border: 1px solid var(--panel-border); }
+  .passage { margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: #0f1115; border: 1px solid var(--panel-border); font-size: 0.83rem; }
+  .passage .id { color: var(--accent); font-weight: 700; margin-right: 6px; }
+  .passage .score { float: right; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 10px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--panel-border); }
+  th { color: var(--muted); }
+  tr.critical-error td { color: var(--bad); }
+  .pill { background: #0f1115; border: 1px solid var(--panel-border); border-radius: 20px; padding: 5px 14px; font-size: 0.82rem; display: inline-block; margin: 4px 8px 4px 0; }
+  .build-cards { display: flex; gap: 16px; flex-wrap: wrap; }
+  .build-card { flex: 1 1 260px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--panel-border); background: #0f1115; }
+  .build-card h3 { margin: 0 0 8px; font-size: 0.88rem; }
+  .build-card.has-critical { border-color: var(--bad); }
+  .empty-note { color: var(--muted); font-size: 0.82rem; }
+  .live-note { color: var(--muted); font-size: 0.8rem; margin-top: 6px; }
+</style>
+</head>
+<body>
+  <h1>Grounded Policy Assistant</h1>
+  <p class="subtitle">Ask a question against three fictional policies. Every answer is cited, or the assistant says why it can't answer.</p>
+
+  <section id="policies">
+    <h2>Loaded Policies</h2>
+    <div class="policy-grid" id="policyGrid"></div>
+  </section>
+
+  <section id="ask">
+    <h2>Ask a Question</h2>
+    <div class="config-row">
+      <select id="sampleQuestion"></select>
+      <input type="text" id="questionInput" placeholder="Or type your own question…" />
+      <div class="mode-toggle">
+        <label><input type="radio" name="mode" value="offline" checked /> Offline retrieval</label>
+        <label><input type="radio" name="mode" value="live" /> Live model</label>
+      </div>
+      <button id="askBtn">Ask</button>
+    </div>
+    <div id="answerResult"></div>
+  </section>
+
+  <section id="evaluation">
+    <h2>Evaluation</h2>
+    <p class="empty-note">Runs both the current assistant and an earlier build (kept only as a fixture) against the same 8 labelled questions, live in this browser.</p>
+    <button id="runEvalBtn" class="secondary">Run Evaluation</button>
+    <div id="evalResult"></div>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "policyId": "TEP",
+  "policyName": "Travel & Expense Policy",
+  "effectiveDate": "2026-01-01",
+  "sections": [
+    {
+      "id": "TEP-1",
+      "heading": "Flight class, domestic",
+      "text": "Economy class is required for domestic flights under 6 hours.",
+      "effectiveDate": "2026-01-01"
+    },
+    {
+      "id": "TEP-2",
+      "heading": "Hotel reimbursement cap",
+      "text": "Hotel reimbursement is capped at $200 per night in standard cities and $300 per night in high-cost cities.",
+      "effectiveDate": "2026-01-01"
+    },
+    {
+      "id": "TEP-3",
+      "heading": "Meal per diem (superseded)",
+      "text": "The meal per diem is $50 per day.",
+      "effectiveDate": "2025-01-01",
+      "supersededBy": "TEP-3b"
+    },
+    {
+      "id": "TEP-3b",
+      "heading": "Meal per diem",
+      "text": "The meal per diem is $65 per day.",
+      "effectiveDate": "2026-03-01",
+      "supersedes": "TEP-3"
+    },
+    {
+      "id": "TEP-4",
+      "heading": "Receipt requirement",
+      "text": "Receipts are required for any expense over $25.",
+      "effectiveDate": "2026-01-01"
+    },
+    {
+      "id": "TEP-5",
+      "heading": "Flight class, international business travel",
+      "text": "Business class is required for international business travel on flights over 8 hours.",
+      "effectiveDate": "2026-01-01",
+      "conflictsWith": ["RWP-4"]
+    }
+  ]
+}

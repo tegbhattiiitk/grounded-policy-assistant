@@ -1,0 +1,32 @@
+{
+  "policyId": "RWP",
+  "policyName": "Remote Work Policy",
+  "effectiveDate": "2026-02-01",
+  "sections": [
+    {
+      "id": "RWP-1",
+      "heading": "Remote work days",
+      "text": "Employees may work remotely up to 3 days per week with manager approval.",
+      "effectiveDate": "2026-02-01"
+    },
+    {
+      "id": "RWP-2",
+      "heading": "Home office stipend",
+      "text": "The home office equipment stipend is $500 one-time per employee.",
+      "effectiveDate": "2026-02-01"
+    },
+    {
+      "id": "RWP-3",
+      "heading": "International remote work",
+      "text": "International remote work requires HR and legal approval and is limited to 30 days per year.",
+      "effectiveDate": "2026-02-01"
+    },
+    {
+      "id": "RWP-4",
+      "heading": "Flight class for remote employees on business travel",
+      "text": "Remote employees booking international business travel fly economy class regardless of flight duration.",
+      "effectiveDate": "2026-02-01",
+      "conflictsWith": ["TEP-5"]
+    }
+  ]
+}

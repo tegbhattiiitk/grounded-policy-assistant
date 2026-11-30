@@ -1,0 +1,12 @@
+{
+  "name": "grounded-policy-assistant",
+  "version": "1.0.0",
+  "description": "Local grounded Q&A over three fictional policies: cited answers, justified abstention, measured evaluation.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "eval": "node eval/run-eval.mjs"
+  }
+}

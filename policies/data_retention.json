@@ -1,0 +1,25 @@
+{
+  "policyId": "DRP",
+  "policyName": "Data Retention Policy",
+  "effectiveDate": "2026-01-15",
+  "sections": [
+    {
+      "id": "DRP-1",
+      "heading": "Support ticket retention",
+      "text": "Customer support tickets are retained for 24 months then deleted.",
+      "effectiveDate": "2026-01-15"
+    },
+    {
+      "id": "DRP-2",
+      "heading": "Financial record retention",
+      "text": "Financial records are retained for 7 years to satisfy audit requirements.",
+      "effectiveDate": "2026-01-15"
+    },
+    {
+      "id": "DRP-3",
+      "heading": "Performance review retention",
+      "text": "Employee performance review records are retained for 5 years after separation.",
+      "effectiveDate": "2026-01-15"
+    }
+  ]
+}
