@@ -4,8 +4,10 @@ A local tool that answers questions against three fictional company policies,
 cites the exact section it used, and refuses to guess when the evidence is
 missing or when two sections genuinely disagree. Ships with a labelled
 evaluation set and a real measured example of a bug that slipped past
-accuracy alone — kept as a fixture for a separate portfolio project that
-consumes a versioned evaluation file to make a release recommendation.
+accuracy alone — kept as a fixture for
+[AI Release and Risk Readiness](https://github.com/tegbhattiiitk/ai-release-readiness),
+which consumes this project's versioned evaluation files to make a release
+recommendation.
 
 ## Stack
 
